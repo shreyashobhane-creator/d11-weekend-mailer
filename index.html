@@ -5,7 +5,639 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Dream11 IPL Mailer Builder</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Dream11 IPL Mailer Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
+:root{
+  --bg:#0d0d14;--s1:#161622;--s2:#1e1e2e;--s3:#252538;
+  --bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.13);
+  --acc:#7c3aed;--acc2:#a855f7;--grn:#22c55e;--pink:#ec4899;--gold:#f59e0b;
+  --txt:#f1f0ff;--mu:#8b87a8;--mu2:#5a567a;
+  --F:'Barlow',sans-serif;--FD:'Barlow Condensed',sans-serif;--FM:'DM Mono',monospace;
+  --r:10px;--rs:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--F);font-size:13px;overflow:hidden;}
+.app{display:flex;flex-direction:column;height:100vh;}
+.topbar{display:flex;align-items:center;gap:12px;padding:13px 24px;border-bottom:1px solid var(--bd);background:var(--s1);flex-shrink:0;}
+.tlogo{width:30px;height:30px;background:linear-gradient(135deg,var(--acc),var(--pink));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--FD);font-weight:800;font-size:15px;color:#fff;}
+.ttitle{font-family:var(--FD);font-weight:700;font-size:17px;letter-spacing:.03em;flex:1;}
+.ttitle em{color:var(--acc2);font-style:normal;}
+.sbadge{font-size:11px;color:var(--mu);padding:4px 11px;border:1px solid var(--bd2);border-radius:20px;transition:all .3s;}
+.sbadge.ok{color:var(--grn);border-color:rgba(34,197,94,.35);}
+.tabstrip{display:flex;border-bottom:1px solid var(--bd);background:var(--s1);flex-shrink:0;padding:0 24px;}
+.tab{padding:11px 20px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:none;border:none;color:var(--mu2);cursor:pointer;font-family:var(--FD);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;}
+.tab:hover{color:var(--mu);}
+.tab.active{color:var(--txt);border-bottom-color:var(--acc2);}
+.content{flex:1;overflow:hidden;position:relative;}
+#pane-edit{height:100%;overflow-y:auto;padding:20px 24px 100px;}
+#pane-edit::-webkit-scrollbar{width:4px;}
+#pane-edit::-webkit-scrollbar-thumb{background:var(--s3);border-radius:4px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
+.form-col{display:flex;flex-direction:column;gap:10px;}
+.sec{border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;}
+.sec-hd{display:flex;align-items:center;gap:9px;padding:11px 14px;background:var(--s1);cursor:pointer;user-select:none;}
+.sec-hd:hover{background:var(--s2);}
+.sec-ico{font-size:15px;width:20px;text-align:center;}
+.sec-lbl{font-family:var(--FD);font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;flex:1;}
+.sec-chev{color:var(--mu2);font-size:9px;transition:transform .2s;}
+.sec-chev.open{transform:rotate(180deg);}
+.sec-bd{padding:14px;background:var(--s2);border-top:1px solid var(--bd);display:none;}
+.sec-bd.open{display:block;}
+.f{margin-bottom:10px;}
+.f:last-child{margin-bottom:0;}
+.f label{display:block;font-size:10px;font-weight:600;color:var(--mu);margin-bottom:4px;letter-spacing:.05em;text-transform:uppercase;}
+.f input,.f textarea{width:100%;background:var(--s3);border:1px solid var(--bd2);border-radius:var(--rs);color:var(--txt);font-family:var(--F);font-size:13px;padding:8px 11px;outline:none;transition:border-color .15s;}
+.f input:focus,.f textarea:focus{border-color:var(--acc);}
+.f textarea{resize:vertical;min-height:64px;line-height:1.5;}
+.f input.gold-inp{border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.06);}
+.f input.gold-inp:focus{border-color:var(--gold);}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.tip{font-size:11px;color:var(--acc2);background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);border-radius:var(--rs);padding:7px 11px;margin-bottom:11px;line-height:1.5;}
+.day-wrap{background:var(--s3);border-radius:var(--rs);padding:12px 13px;margin-bottom:10px;border:1px solid var(--bd);}
+.day-wrap:last-of-type{margin-bottom:0;}
+.day-lbl{font-family:var(--FD);font-weight:700;font-size:12px;color:var(--acc2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
+.mc{background:var(--bg);border-radius:var(--rs);border:1px solid var(--bd2);padding:10px 12px 11px;margin-bottom:9px;position:relative;}
+.mc-num{font-size:10px;font-weight:600;color:var(--mu2);letter-spacing:.05em;text-transform:uppercase;margin-bottom:9px;padding-right:28px;}
+.mc-x{position:absolute;top:9px;right:9px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.22);color:#ef4444;cursor:pointer;font-size:13px;line-height:1;padding:2px 6px;border-radius:4px;font-family:var(--F);transition:all .15s;}
+.mc-x:hover{background:rgba(239,68,68,.22);}
+.add-mc{width:100%;background:none;border:1px dashed var(--bd2);border-radius:var(--rs);color:var(--mu);font-size:12px;font-family:var(--F);padding:8px;cursor:pointer;margin-top:4px;transition:all .15s;}
+.add-mc:hover{border-color:var(--acc);color:var(--acc2);}
+.cr-card{background:var(--s3);border-radius:var(--rs);padding:12px 13px;margin-bottom:10px;border:1px solid var(--bd);}
+.cr-card:last-of-type{margin-bottom:0;}
+.cr-hd{font-family:var(--FD);font-weight:700;font-size:12px;color:var(--acc2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
+.ph-row{display:flex;gap:10px;align-items:center;margin-bottom:10px;}
+.thumb{width:52px;height:52px;border-radius:8px;object-fit:cover;border:1px solid var(--bd2);flex-shrink:0;}
+.thumb-ph{width:52px;height:52px;border-radius:8px;background:var(--bg);border:1px dashed var(--bd2);display:flex;align-items:center;justify-content:center;color:var(--mu2);font-size:22px;flex-shrink:0;}
+.wn-imgp{width:100%;max-height:120px;object-fit:cover;border-radius:var(--rs);margin-top:7px;display:none;border:1px solid var(--bd2);}
+.bbar{position:fixed;bottom:0;left:0;right:0;padding:12px 24px;background:linear-gradient(to top,var(--bg) 65%,transparent);display:flex;gap:10px;z-index:100;}
+.btn-upd{flex:1;max-width:320px;padding:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:none;border-radius:var(--rs);font-family:var(--FD);font-weight:700;font-size:15px;letter-spacing:.05em;cursor:pointer;transition:opacity .15s;}
+.btn-upd:hover{opacity:.88;}
+.btn-copy{padding:12px 20px;background:var(--s2);border:1px solid var(--bd2);color:var(--txt);border-radius:var(--rs);font-family:var(--FD);font-weight:700;font-size:14px;letter-spacing:.04em;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.btn-copy:hover{background:var(--s3);border-color:var(--acc);}
+.btn-copy.done{background:rgba(34,197,94,.15);border-color:var(--grn);color:var(--grn);}
+#pane-prev{height:100%;overflow-y:auto;display:none;justify-content:center;align-items:flex-start;padding:32px 24px 80px;}
+#pane-prev::-webkit-scrollbar{width:4px;}
+#pane-prev::-webkit-scrollbar-thumb{background:var(--s3);}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-lbl{font-size:11px;color:var(--mu2);letter-spacing:.05em;text-transform:uppercase;}
+.phone{width:390px;background:#0a0015;border-radius:32px;overflow:hidden;border:2px solid var(--bd2);box-shadow:0 36px 80px rgba(0,0,0,.7);}
+.p-notch{height:28px;background:#050008;display:flex;align-items:center;justify-content:center;}
+.p-pill{width:58px;height:5px;background:#1a1030;border-radius:4px;}
+#pane-html{height:100%;overflow:auto;padding:24px;display:none;}
+.code-pre{font-family:var(--FM);font-size:12px;line-height:1.75;color:#9a97c0;white-space:pre-wrap;word-break:break-all;background:var(--s1);border-radius:var(--r);padding:20px;border:1px solid var(--bd);}
+
+/* EMAIL PREVIEW */
+.ep{background:#0a0015;font-family:'Barlow',sans-serif;}
+.ep-hd{padding:22px 16px 10px;text-align:center;background:#0a0015;}
+.ep-logo{display:block;margin:0 auto 12px;}
+.ep-bw{margin:0 0 5px;}
+.ep-badge{display:inline-block;background:linear-gradient(135deg,#d63af9,#7b2ff7);padding:9px 20px;border-radius:8px;}
+.ep-bt{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;color:#fff;letter-spacing:.06em;}
+.ep-wknd{font-size:11px;color:#c9b8ff;font-family:'Barlow',sans-serif;margin-bottom:3px;}
+.ep-prize{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;color:#ffe066;line-height:1;}
+.ep-psub{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:#c084fc;letter-spacing:.1em;margin-top:3px;}
+.ep-day{margin:11px 11px 0;background:#1a0a2e;border-radius:10px;padding:11px 13px;}
+.ep-dlbl{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;color:#fff;letter-spacing:.06em;text-align:center;margin-bottom:8px;}
+.ep-ms{display:flex;justify-content:center;align-items:flex-start;gap:7px;flex-wrap:wrap;}
+.ep-m{text-align:center;min-width:80px;}
+.ep-mt{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;color:#fff;}
+.ep-mprize{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;color:#ffe066;margin-top:2px;}
+.ep-mti{font-size:10px;color:#c9b8ff;margin-top:2px;font-family:'Barlow',sans-serif;}
+.ep-sep{color:#6b4fa0;font-size:16px;padding:0 2px;margin-top:4px;}
+.ep-nom{font-size:11px;color:#4a3d6a;text-align:center;padding:4px 0;font-style:italic;font-family:'Barlow',sans-serif;}
+.ep-cta{padding:14px 22px 0;}
+.ep-bg{display:block;background:#22c55e;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;letter-spacing:.08em;text-align:center;padding:12px 0;border-radius:50px;text-decoration:none;}
+.ep-bwh{display:block;background:#fff;color:#0a0015;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;letter-spacing:.08em;text-align:center;padding:12px 0;border-radius:50px;text-decoration:none;}
+.ep-hello{padding:16px 11px 0;text-align:center;}
+.ep-new{display:inline-block;background:#ff3366;color:#fff;font-size:9px;font-weight:600;letter-spacing:.08em;padding:2px 8px;border-radius:4px;margin-bottom:6px;}
+.ep-httl{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:19px;color:#fff;letter-spacing:.06em;margin-bottom:11px;}
+.ep-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.ep-cc{background:#1a0a2e;border-radius:10px;overflow:hidden;text-align:center;padding-bottom:9px;}
+.ep-cimg{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#2a1a3e;}
+.ep-cph{width:100%;aspect-ratio:1;background:#2a1a3e;display:flex;align-items:center;justify-content:center;color:#6b4fa0;font-size:26px;}
+.ep-cname{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;color:#fff;letter-spacing:.04em;padding:7px 7px 0;line-height:1.2;}
+.ep-wn{margin:13px 11px 0;background:#111827;border-radius:10px;padding:15px 13px;}
+.ep-wttl{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:19px;color:#fff;letter-spacing:.06em;text-align:center;margin-bottom:7px;}
+.ep-wbody{font-size:12px;color:#c9b8ff;line-height:1.6;text-align:center;font-family:'Barlow',sans-serif;}
+.ep-wimg{width:100%;border-radius:8px;display:block;margin-top:9px;}
+.ep-footer{background:#000;padding:18px 16px;text-align:center;}
+.ep-footer-bal{font-size:11px;color:#fff;margin-bottom:14px;line-height:1.5;}
+.ep-footer-row{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:14px;}
+.ep-footer-soc{display:flex;gap:10px;align-items:center;}
+.ep-footer-soc img{width:16px;height:16px;display:block;}
+.ep-footer-div{width:1px;height:32px;background:rgba(255,255,255,.2);}
+.ep-footer-logo{display:block;margin:0 auto 10px;}
+.ep-footer-links{font-size:12px;color:#ccc;margin-bottom:6px;}
+.ep-footer-links a{color:#ccc;text-decoration:none;padding:0 8px;}
+.ep-footer-co{font-size:11px;color:#bbb;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="tlogo">D</div>
+    <div class="ttitle">IPL <em>Mailer</em> Builder</div>
+    <div class="sbadge" id="sbadge">Unsaved</div>
+  </div>
+
+  <div class="tabstrip">
+    <button class="tab active" id="t-edit" onclick="switchTab('edit')">✏️&nbsp; Edit</button>
+    <button class="tab" id="t-prev" onclick="switchTab('prev')">👁&nbsp; Preview</button>
+    <button class="tab" id="t-html" onclick="switchTab('html')">⟨/⟩&nbsp; HTML</button>
+  </div>
+
+  <div class="content">
+
+    <!-- EDIT -->
+    <div id="pane-edit">
+      <div style="height:8px;"></div>
+      <div class="form-grid">
+
+        <div class="form-col">
+          <div class="sec">
+            <div class="sec-hd" onclick="tog('hdr')"><span class="sec-ico">🏆</span><span class="sec-lbl">Campaign Header</span><span class="sec-chev open" id="hdr-c">▼</span></div>
+            <div class="sec-bd open" id="hdr-b">
+              <div class="r2">
+                <div class="f"><label>Badge text</label><input id="f-badge" value="WOW WINNINGS WEEKEND" oninput="dirty()"/></div>
+                <div class="f"><label>Weekend dates</label><input id="f-dates" value="18 &amp; 19 APRIL" oninput="dirty()"/></div>
+              </div>
+              <div class="r2">
+                <div class="f"><label>Prize amount</label><input id="f-prize" value="₹1 CRORE" oninput="dirty()"/></div>
+                <div class="f"><label>Prize sub-label</label><input id="f-psub" value="DAILY" oninput="dirty()"/></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-hd" onclick="tog('mtch')"><span class="sec-ico">🏏</span><span class="sec-lbl">Match Schedule</span><span class="sec-chev open" id="mtch-c">▼</span></div>
+            <div class="sec-bd open" id="mtch-b">
+              <div class="tip">Teams → Prize → Time order in email. Use × to remove a match.</div>
+              <div class="day-wrap">
+                <div class="day-lbl">Day 1</div>
+                <div class="f"><label>Date label</label><input id="d1-date" value="18 APRIL" oninput="dirty()"/></div>
+                <div id="d1-m"></div>
+                <button class="add-mc" onclick="addMatch(1)">+ Add match</button>
+              </div>
+              <div class="day-wrap">
+                <div class="day-lbl">Day 2</div>
+                <div class="f"><label>Date label</label><input id="d2-date" value="19 APRIL" oninput="dirty()"/></div>
+                <div id="d2-m"></div>
+                <button class="add-mc" onclick="addMatch(2)">+ Add match</button>
+              </div>
+              <div class="r2">
+                <div class="f"><label>Play For Free — Android</label><input id="play-a" placeholder="dream11://..." oninput="dirty()"/></div>
+                <div class="f"><label>Play For Free — iOS</label><input id="play-i" placeholder="dream11://..." oninput="dirty()"/></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-col">
+          <div class="sec">
+            <div class="sec-hd" onclick="tog('cr')"><span class="sec-ico">⭐</span><span class="sec-lbl">Say Hello To</span><span class="sec-chev open" id="cr-c">▼</span></div>
+            <div class="sec-bd open" id="cr-b">
+              <div class="cr-card">
+                <div class="cr-hd">Creator 1</div>
+                <div class="f"><label>Name</label><input id="c1n" placeholder="ARSHEYY UNFILTERED" oninput="dirty()"/></div>
+                <div class="ph-row">
+                  <div class="thumb-ph" id="c1pp">👤</div>
+                  <img class="thumb" id="c1pi" src="" alt="" style="display:none;"/>
+                  <div class="f" style="flex:1;margin:0;"><label>Photo URL (S3 / CloudFront)</label><input id="c1p" placeholder="https://..." oninput="pt(1)"/></div>
+                </div>
+                <div class="r2">
+                  <div class="f"><label>Android link</label><input id="c1a" placeholder="dream11://..." oninput="dirty()"/></div>
+                  <div class="f"><label>iOS link</label><input id="c1i" placeholder="dream11://..." oninput="dirty()"/></div>
+                </div>
+              </div>
+              <div class="cr-card">
+                <div class="cr-hd">Creator 2</div>
+                <div class="f"><label>Name</label><input id="c2n" placeholder="YUZVENDRA SINGH CHAHAL" oninput="dirty()"/></div>
+                <div class="ph-row">
+                  <div class="thumb-ph" id="c2pp">👤</div>
+                  <img class="thumb" id="c2pi" src="" alt="" style="display:none;"/>
+                  <div class="f" style="flex:1;margin:0;"><label>Photo URL (S3 / CloudFront)</label><input id="c2p" placeholder="https://..." oninput="pt(2)"/></div>
+                </div>
+                <div class="r2">
+                  <div class="f"><label>Android link</label><input id="c2a" placeholder="dream11://..." oninput="dirty()"/></div>
+                  <div class="f"><label>iOS link</label><input id="c2i" placeholder="dream11://..." oninput="dirty()"/></div>
+                </div>
+              </div>
+              <div class="r2">
+                <div class="f"><label>Follow Now — Android</label><input id="fna" placeholder="dream11://..." oninput="dirty()"/></div>
+                <div class="f"><label>Follow Now — iOS</label><input id="fni" placeholder="dream11://..." oninput="dirty()"/></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-hd" onclick="tog('wn')"><span class="sec-ico">✨</span><span class="sec-lbl">What's New</span><span class="sec-chev open" id="wn-c">▼</span></div>
+            <div class="sec-bd open" id="wn-b">
+              <div class="tip">Changes each week — Ad-free streaming, Clubs, DreamBucks gifting, new feature drops…</div>
+              <div class="f"><label>Section heading</label><input id="wn-ttl" value="WHAT'S NEW" oninput="dirty()"/></div>
+              <div class="f"><label>Body copy</label><textarea id="wn-body" oninput="dirty()">Show your favourite creators some love — send them 🎁 Gifts using DreamBucks in Watch Alongs.</textarea></div>
+              <div class="f">
+                <label>Feature image URL (S3 / CloudFront / any public URL)</label>
+                <input id="wn-img" placeholder="https://your-bucket.s3.amazonaws.com/feature.png" oninput="pwni()"/>
+                <img id="wn-imgp" class="wn-imgp" src="" alt=""/>
+              </div>
+              <div class="r2">
+                <div class="f"><label>Image — Android link</label><input id="wn-ia" placeholder="dream11://..." oninput="dirty()"/></div>
+                <div class="f"><label>Image — iOS link</label><input id="wn-ii" placeholder="dream11://..." oninput="dirty()"/></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PREVIEW -->
+    <div id="pane-prev">
+      <div class="phone-wrap">
+        <div class="phone-lbl">Email preview</div>
+        <div class="phone">
+          <div class="p-notch"><div class="p-pill"></div></div>
+          <div id="phone-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML -->
+    <div id="pane-html">
+      <pre class="code-pre" id="code-out">Click "Update Preview" to generate CleverTap-ready HTML.</pre>
+    </div>
+
+  </div>
+
+  <div class="bbar">
+    <button class="btn-upd" onclick="generate()">▶ Update Preview</button>
+    <button class="btn-copy" id="copy-btn" onclick="copyHTML()">Copy HTML</button>
+  </div>
+</div>
+
+<script>
+const SK='ipl-v8';
+let gHTML='',saveTimer=null,mc={1:0,2:0};
+const D11_LOGO='https://d11.s3.us-east-1.amazonaws.com/d11-static-pages/dream11_email_icon.png';
+
+function switchTab(t){
+  ['edit','prev','html'].forEach(x=>{
+    document.getElementById('t-'+x).classList.toggle('active',x===t);
+    const p=document.getElementById('pane-'+x);
+    p.style.display=x===t?(x==='prev'?'flex':'block'):'none';
+  });
+  if(t==='prev') document.getElementById('phone-body').innerHTML=buildPrev(collect());
+  if(t==='html'&&gHTML) document.getElementById('code-out').textContent=gHTML;
+}
+
+function tog(id){
+  const b=document.getElementById(id+'-b'),c=document.getElementById(id+'-c');
+  const o=b.classList.toggle('open');c.classList.toggle('open',o);
+}
+
+function dirty(){
+  const b=document.getElementById('sbadge');b.textContent='Saving…';b.className='sbadge';
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    try{localStorage.setItem(SK,JSON.stringify(collect()));b.textContent='Saved';b.className='sbadge ok';}
+    catch(e){b.textContent='Error';}
+  },500);
+}
+
+function v(id){return(document.getElementById(id)||{}).value||'';}
+
+function pt(n){
+  const url=v('c'+n+'p');
+  const img=document.getElementById('c'+n+'pi'),ph=document.getElementById('c'+n+'pp');
+  if(url){img.src=url;img.style.display='block';ph.style.display='none';}
+  else{img.style.display='none';ph.style.display='flex';}
+  dirty();
+}
+
+function pwni(){
+  const url=v('wn-img');
+  const img=document.getElementById('wn-imgp');
+  if(url){img.src=url;img.style.display='block';}else img.style.display='none';
+  dirty();
+}
+
+function addMatch(day,data){
+  const uid='m'+day+'_'+(++mc[day]);
+  const wrap=document.getElementById('d'+day+'-m');
+  const num=wrap.querySelectorAll('.mc').length+1;
+  const d=document.createElement('div');
+  d.className='mc';d.id=uid;
+  d.innerHTML=`
+    <div class="mc-num">Match ${num}</div>
+    <button class="mc-x" onclick="rmMatch('${uid}',${day})">×</button>
+    <div class="r3">
+      <div class="f"><label>Teams</label><input class="mt" placeholder="BAN vs DEL" value="${data?data.t:''}" oninput="dirty()"/></div>
+      <div class="f"><label>Prize 🏅</label><input class="mp gold-inp" placeholder="₹50 Lakhs" value="${data?data.p:''}" oninput="dirty()"/></div>
+      <div class="f"><label>Time</label><input class="mti" placeholder="3:30PM" value="${data?data.ti:''}" oninput="dirty()"/></div>
+    </div>
+    <div class="r2">
+      <div class="f"><label>Android link</label><input class="ma" placeholder="dream11://..." value="${data?data.a:''}" oninput="dirty()"/></div>
+      <div class="f"><label>iOS link</label><input class="mi" placeholder="dream11://..." value="${data?data.i:''}" oninput="dirty()"/></div>
+    </div>`;
+  wrap.appendChild(d);dirty();
+}
+
+function rmMatch(uid,day){
+  document.getElementById(uid)?.remove();
+  document.querySelectorAll('#d'+day+'-m .mc').forEach((c,i)=>{
+    const l=c.querySelector('.mc-num');if(l)l.textContent='Match '+(i+1);
+  });
+  dirty();
+}
+
+function getM(day){
+  return Array.from(document.querySelectorAll('#d'+day+'-m .mc')).map(c=>({
+    t:c.querySelector('.mt').value||'',p:c.querySelector('.mp').value||'',
+    ti:c.querySelector('.mti').value||'',a:c.querySelector('.ma').value||'',i:c.querySelector('.mi').value||'',
+  }));
+}
+
+function collect(){
+  return{
+    badge:v('f-badge'),dates:v('f-dates'),prize:v('f-prize'),psub:v('f-psub'),
+    d1Date:v('d1-date'),d1m:getM(1),d2Date:v('d2-date'),d2m:getM(2),
+    playA:v('play-a'),playI:v('play-i'),
+    c1n:v('c1n'),c1p:v('c1p'),c1a:v('c1a'),c1i:v('c1i'),
+    c2n:v('c2n'),c2p:v('c2p'),c2a:v('c2a'),c2i:v('c2i'),
+    fna:v('fna'),fni:v('fni'),
+    wnT:v('wn-ttl'),wnB:v('wn-body'),wnImg:v('wn-img'),wnIA:v('wn-ia'),wnII:v('wn-ii'),
+  };
+}
+
+function loadData(d){
+  const s=(id,val)=>{const el=document.getElementById(id);if(el)el.value=val||'';};
+  s('f-badge',d.badge);s('f-dates',d.dates);s('f-prize',d.prize);s('f-psub',d.psub);
+  s('d1-date',d.d1Date);s('d2-date',d.d2Date);
+  s('play-a',d.playA);s('play-i',d.playI);
+  s('c1n',d.c1n);s('c1p',d.c1p);s('c1a',d.c1a);s('c1i',d.c1i);
+  s('c2n',d.c2n);s('c2p',d.c2p);s('c2a',d.c2a);s('c2i',d.c2i);
+  s('fna',d.fna);s('fni',d.fni);
+  s('wn-ttl',d.wnT);s('wn-body',d.wnB);s('wn-img',d.wnImg);s('wn-ia',d.wnIA);s('wn-ii',d.wnII);
+  pt(1);pt(2);pwni();
+  document.getElementById('d1-m').innerHTML='';document.getElementById('d2-m').innerHTML='';
+  mc={1:0,2:0};
+  (d.d1m||[]).forEach(m=>addMatch(1,m));(d.d2m||[]).forEach(m=>addMatch(2,m));
+}
+
+function buildPrev(d){
+  function dayHtml(lbl,ms){
+    if(!lbl&&!ms.length)return'';
+    const mh=ms.length
+      ?ms.map((m,i)=>`
+        ${i>0?'<div class="ep-sep">|</div>':''}
+        <div class="ep-m">
+          <div class="ep-mt">${m.t}</div>
+          ${m.p?`<div class="ep-mprize">${m.p}</div>`:''}
+          <div class="ep-mti">${m.ti}</div>
+        </div>`).join('')
+      :'<div class="ep-nom">No matches scheduled</div>';
+    return`<div class="ep-day"><div class="ep-dlbl">${lbl}</div><div class="ep-ms">${mh}</div></div>`;
+  }
+  const c1=d.c1p?`<img class="ep-cimg" src="${d.c1p}" alt="${d.c1n}"/>`:`<div class="ep-cph">👤</div>`;
+  const c2=d.c2p?`<img class="ep-cimg" src="${d.c2p}" alt="${d.c2n}"/>`:`<div class="ep-cph">👤</div>`;
+  const wi=d.wnImg?`<img class="ep-wimg" src="${d.wnImg}" alt="Feature"/>`:'' ;
+  return`<div class="ep">
+<div class="ep-hd">
+  <a href="https://www.dream11.com" target="_blank"><img class="ep-logo" src="${D11_LOGO}" width="130" alt="Dream11"/></a>
+  <div class="ep-bw"><div class="ep-badge"><div class="ep-bt">${d.badge}</div></div></div>
+  <div class="ep-wknd">${d.dates}</div>
+  <div class="ep-prize">${d.prize}</div>
+  <div class="ep-psub">${d.psub}</div>
+</div>
+${dayHtml(d.d1Date,d.d1m)}
+${dayHtml(d.d2Date,d.d2m)}
+<div class="ep-cta"><div class="ep-bg">PLAY FOR FREE</div></div>
+<div class="ep-hello">
+  <div><span class="ep-new">NEW</span></div>
+  <div class="ep-httl">SAY HELLO TO</div>
+  <div class="ep-grid">
+    <div class="ep-cc">${c1}<div class="ep-cname">${d.c1n||'Creator 1'}</div></div>
+    <div class="ep-cc">${c2}<div class="ep-cname">${d.c2n||'Creator 2'}</div></div>
+  </div>
+</div>
+<div class="ep-cta" style="padding-top:11px;"><div class="ep-bwh">FOLLOW NOW</div></div>
+<div class="ep-wn">
+  <div class="ep-wttl">${d.wnT}</div>
+  <div class="ep-wbody">${(d.wnB||'').replace(/\n/g,'<br/>')}</div>
+  ${wi}
+</div>
+<div class="ep-footer">
+  <div class="ep-footer-bal">If you have Dream11 account balance, please verify and withdraw.</div>
+  <div class="ep-footer-row">
+    <img src="https://d11.s3.us-east-1.amazonaws.com/d11-static-pages/download_app_email_icon.png" width="72" alt="Download App" style="display:block;"/>
+    <div class="ep-footer-div"></div>
+    <div class="ep-footer-soc">
+      <img src="https://d11.s3.us-east-1.amazonaws.com/d11-static-pages/facebook_email_icon.png" alt="Facebook"/>
+      <img src="https://d11.s3.us-east-1.amazonaws.com/d11-static-pages/twitter_email_icon.png" alt="Twitter"/>
+      <img src="https://d11.s3.us-east-1.amazonaws.com/d11-static-pages/youtube_email_icon.png" alt="YouTube"/>
+      <img src="https://d11.s3.us-east-1.amazonaws.com/d11-static-pages/instagram_email_icon.png" alt="Instagram"/>
+    </div>
+  </div>
+  <img class="ep-footer-logo" src="${D11_LOGO}" width="90" alt="Dream11"/>
+  <div class="ep-footer-links"><a href="#">Contact Us</a> | <a href="#">Unsubscribe</a></div>
+  <div class="ep-footer-co">Sporta Technologies Private Limited</div>
+</div>
+</div>`;
+}
+
+function buildExport(d){
+  const dl=(a,i,inner,st)=>`<!--[if !mso]><!-- --><a href="${a||'#'}" style="${st}">${inner}</a><!--<![endif]--><!--[if mso]><a href="${i||'#'}" style="${st}">${inner}</a><![endif]-->`;
+
+  function matchCell(m){
+    const prizeSpan=m.p?`<span style="display:block;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;font-size:13px;color:#ffe066;margin-top:2px;letter-spacing:.03em;">${m.p}</span>`:'';
+    return`<td align="center" style="padding:0 12px;vertical-align:top;">
+      ${dl(m.a,m.i,
+        `<span style="display:block;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;font-size:15px;color:#fff;letter-spacing:.04em;">${m.t}</span>`+
+        prizeSpan+
+        `<span style="display:block;font-family:Barlow,sans-serif;font-size:12px;color:#c9b8ff;margin-top:2px;">${m.ti}</span>`,
+        'text-decoration:none;')}
+    </td>`;
+  }
+
+  function dayRows(lbl,ms){
+    if(!lbl&&!ms.length)return'';
+    const cells=ms.length
+      ?ms.map((m,idx)=>`${idx>0?`<td style="padding:0 6px;color:#6b4fa0;font-size:18px;vertical-align:middle;">|</td>`:''}${matchCell(m)}`).join('')
+      :`<td align="center" style="padding:8px;font-family:Barlow,sans-serif;font-size:12px;color:#4a3d6a;font-style:italic;">No matches scheduled</td>`;
+    return`
+  <tr><td style="padding:12px 20px 0;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#1a0a2e;border-radius:12px;">
+      <tr><td align="center" style="padding:12px 14px 7px;">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;color:#fff;letter-spacing:.06em;">${lbl}</span>
+      </td></tr>
+      <tr><td align="center" style="padding:0 14px 13px;">
+        <table cellpadding="0" cellspacing="0" border="0"><tr>${cells}</tr></table>
+      </td></tr>
+    </table>
+  </td></tr>`;
+  }
+
+  const wnImgRow=d.wnImg?`
+      <tr><td align="center" style="padding:5px 14px 14px;">
+        ${dl(d.wnIA,d.wnII,
+          `<img src="${d.wnImg}" alt="Feature" width="520" style="display:block;width:100%;max-width:520px;border-radius:10px;"/>`,
+          'text-decoration:none;display:block;')}
+      </td></tr>`:'';
+
+  const FOOTER=`
+<table border="0" cellpadding="0" cellspacing="0" style="background:#000;padding:0;margin:0 auto;max-width:600px;" width="100%">
+  <tbody>
+    <tr><td align="center" style="padding:25px 20px 5px;background:#000;font-family:Arial;font-size:14px;color:#fff;line-height:20px;">If you have Dream11 account balance, please verify and withdraw.</td></tr>
+    <tr><td align="center" style="padding:30px 0 20px;background:#000;">
+      <table border="0" cellpadding="0" cellspacing="0"><tbody><tr>
+        <td align="center" style="padding-right:25px;"><a href="https://fantasycricket.dream11.com/android-desktop.html?utm_medium=email" style="text-decoration:none;border:0;" target="_blank"><img alt="Download App" src="https://d11.s3.us-east-1.amazonaws.com/d11-static-pages/download_app_email_icon.png" style="display:block;" width="102"/></a></td>
+        <td style="background:#ffffff33;height:40px;" width="1"> </td>
+        <td align="center" style="padding-left:25px;">
+          <table border="0" cellpadding="0" cellspacing="0"><tbody><tr>
+            <td style="padding:0 10px;"><a href="https://www.facebook.com/Dream11/" target="_blank"><img src="https://d11.s3.us-east-1.amazonaws.com/d11-static-pages/facebook_email_icon.png" style="display:block;" width="20"/></a></td>
+            <td style="padding:0 10px;"><a href="https://x.com/Dream11" target="_blank"><img src="https://d11.s3.us-east-1.amazonaws.com/d11-static-pages/twitter_email_icon.png" style="display:block;" width="20"/></a></td>
+            <td style="padding:0 10px;"><a href="https://www.youtube.com/dream11" target="_blank"><img src="https://d11.s3.us-east-1.amazonaws.com/d11-static-pages/youtube_email_icon.png" style="display:block;" width="20"/></a></td>
+            <td style="padding:0 10px;"><a href="https://www.instagram.com/dream11" target="_blank"><img src="https://d11.s3.us-east-1.amazonaws.com/d11-static-pages/instagram_email_icon.png" style="display:block;" width="20"/></a></td>
+          </tr></tbody></table>
+        </td>
+      </tr></tbody></table>
+    </td></tr>
+    <tr><td align="center" style="padding:10px 0;background:#000;"><img src="${D11_LOGO}" style="border:0;" width="120"/></td></tr>
+    <tr><td align="center" style="padding:25px 0 10px;font-family:Arial;font-size:16px;color:#ccc;background:#000;"><a href="https://www.dream11.com/contact-us" style="color:#ccc;text-decoration:none;padding:0 15px;">Contact Us |</a><a href="https://fantasycricket.dream11.com/in/fairplay?utm_medium=email" style="color:#ccc;text-decoration:none;padding:0 15px;">Unsubscribe</a></td></tr>
+    <tr><td align="center" style="font-family:Arial;font-size:14px;color:#bbb;padding:10px 20px 30px;background:#000;">Sporta Technologies Private Limited</td></tr>
+  </tbody>
+</table>`;
+
+  return`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Dream11 — ${d.badge}</title>
+<style type="text/css">body{padding:0;margin:0;background:#e5e5e5;}@media only screen and (max-width:640px){.ec{width:100%!important;}}</style>
+</head>
+<body style="margin:0;padding:0;min-width:100%;background-color:#e5e5e5;font-family:Arial,Helvetica,sans-serif;">
+<div style="margin:0 auto;max-width:600px;">
+<table border="0" cellpadding="0" cellspacing="0" class="ec" role="presentation" style="background:#0a0015;max-width:600px;margin:0 auto;" width="100%">
+<tbody>
+
+  <tr><td align="center" style="padding:28px 20px 16px;">
+    <a href="https://www.dream11.com" style="text-decoration:none;border:0;display:inline-block;" target="_blank">
+      <img alt="Dream11" src="${D11_LOGO}" style="display:block;margin:0 auto;border:0;" width="150"/>
+    </a>
+  </td></tr>
+
+  <tr><td align="center" style="padding:4px 20px 0;">
+    <div style="display:inline-block;background:linear-gradient(135deg,#d63af9,#7b2ff7);padding:10px 22px;border-radius:8px;">
+      <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:#fff;letter-spacing:.06em;">${d.badge}</span>
+    </div>
+    <p style="font-family:Barlow,sans-serif;font-size:13px;color:#c9b8ff;margin:6px 0 0;">${d.dates}</p>
+  </td></tr>
+
+  <tr><td align="center" style="padding:12px 20px 4px;">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:58px;color:#ffe066;line-height:1;">${d.prize}</div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;color:#c084fc;letter-spacing:.1em;margin-top:4px;">${d.psub}</div>
+  </td></tr>
+
+  ${dayRows(d.d1Date,d.d1m)}
+  ${dayRows(d.d2Date,d.d2m)}
+
+  <tr><td align="center" style="padding:18px 40px 0;">
+    ${dl(d.playA,d.playI,'PLAY FOR FREE','display:block;background:#22c55e;color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:17px;letter-spacing:.08em;text-decoration:none;padding:13px 0;border-radius:50px;text-align:center;')}
+  </td></tr>
+
+  <tr><td style="padding:22px 20px 0;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr><td align="center" style="padding-bottom:10px;" colspan="2">
+        <span style="display:inline-block;background:#ff3366;color:#fff;font-family:Barlow,sans-serif;font-size:10px;font-weight:600;letter-spacing:.08em;padding:3px 10px;border-radius:4px;margin-bottom:5px;">NEW</span>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:21px;color:#fff;letter-spacing:.06em;">SAY HELLO TO</div>
+      </td></tr>
+      <tr>
+        <td align="center" style="padding:0 8px;width:50%;">
+          ${dl(d.c1a,d.c1i,
+            `<img src="${d.c1p}" alt="${d.c1n}" width="220" style="display:block;border-radius:12px;margin:0 auto;"/>`+
+            `<div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;color:#fff;letter-spacing:.05em;margin-top:8px;text-align:center;">${d.c1n}</div>`,
+            'text-decoration:none;')}
+        </td>
+        <td align="center" style="padding:0 8px;width:50%;">
+          ${dl(d.c2a,d.c2i,
+            `<img src="${d.c2p}" alt="${d.c2n}" width="220" style="display:block;border-radius:12px;margin:0 auto;"/>`+
+            `<div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;color:#fff;letter-spacing:.05em;margin-top:8px;text-align:center;">${d.c2n}</div>`,
+            'text-decoration:none;')}
+        </td>
+      </tr>
+    </table>
+  </td></tr>
+
+  <tr><td align="center" style="padding:14px 40px 0;">
+    ${dl(d.fna,d.fni,'FOLLOW NOW','display:block;background:#fff;color:#0a0015;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:17px;letter-spacing:.08em;text-decoration:none;padding:13px 0;border-radius:50px;text-align:center;')}
+  </td></tr>
+
+  <tr><td style="padding:18px 20px 0;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#111827;border-radius:12px;">
+      <tr><td align="center" style="padding:18px 16px 8px;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:#fff;letter-spacing:.06em;">${d.wnT}</div>
+        <div style="font-family:Barlow,sans-serif;font-size:13px;color:#c9b8ff;line-height:1.6;margin-top:8px;">${(d.wnB||'').replace(/\n/g,'<br/>')}</div>
+      </td></tr>
+      ${wnImgRow}
+    </table>
+  </td></tr>
+
+  <tr><td style="padding:24px 0 0;"></td></tr>
+
+</tbody>
+</table>
+${FOOTER}
+</div>
+</body>
+</html>`;
+}
+
+function generate(){
+  const d=collect();
+  gHTML=buildExport(d);
+  if(document.getElementById('pane-prev').style.display!=='none')
+    document.getElementById('phone-body').innerHTML=buildPrev(d);
+  if(document.getElementById('pane-html').style.display!=='none')
+    document.getElementById('code-out').textContent=gHTML;
+}
+
+function copyHTML(){
+  if(!gHTML)generate();
+  navigator.clipboard.writeText(gHTML).then(()=>{
+    const b=document.getElementById('copy-btn');
+    b.textContent='✓ Copied!';b.classList.add('done');
+    setTimeout(()=>{b.textContent='Copy HTML';b.classList.remove('done');},2000);
+  });
+}
+
+/* INIT */
+addMatch(1,{t:'BAN vs DEL',p:'₹50 Lakhs',ti:'3:30PM',a:'',i:''});
+addMatch(1,{t:'HYD vs CHE',p:'₹50 Lakhs',ti:'7:30PM',a:'',i:''});
+addMatch(2,{t:'KOL vs RAJ',p:'₹50 Lakhs',ti:'3:30PM',a:'',i:''});
+addMatch(2,{t:'PUN vs LKN',p:'₹50 Lakhs',ti:'7:30PM',a:'',i:''});
+
+try{
+  const sv=localStorage.getItem(SK);
+  if(sv){
+    loadData(JSON.parse(sv));
+    document.getElementById('sbadge').textContent='Saved';
+    document.getElementById('sbadge').className='sbadge ok';
+  }
+}catch(e){}
+generate();
+</script>
+</body>
+</html>
+
 :root{
   --bg:#0d0d14;--s1:#161622;--s2:#1e1e2e;--s3:#252538;
   --bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.13);
